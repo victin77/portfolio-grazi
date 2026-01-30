@@ -1,0 +1,297 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    /* Base blacks */
+    --background: 240 20% 3.5%;
+    --background-deep: 240 25% 4%;
+    --foreground: 240 20% 98%;
+    
+    /* Cards & surfaces */
+    --card: 240 20% 6%;
+    --card-foreground: 240 20% 98%;
+    --card-glass: 0 0% 100% / 0.05;
+    --card-glass-border: 0 0% 100% / 0.10;
+    
+    --popover: 240 25% 5%;
+    --popover-foreground: 240 20% 98%;
+    
+    /* Purple palette */
+    --primary: 263 70% 58%;
+    --primary-foreground: 240 20% 98%;
+    --primary-deep: 268 60% 18%;
+    --primary-darker: 270 65% 12%;
+    
+    /* Secondary */
+    --secondary: 240 15% 12%;
+    --secondary-foreground: 240 20% 98%;
+    
+    /* Muted */
+    --muted: 240 15% 15%;
+    --muted-foreground: 240 15% 65%;
+    
+    /* Accent - magenta */
+    --accent: 292 84% 60%;
+    --accent-foreground: 240 20% 98%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders */
+    --border: 240 15% 15%;
+    --input: 240 15% 12%;
+    --ring: 263 70% 58%;
+    
+    --radius: 1rem;
+    
+    /* Plasma tokens */
+    --plasma-opacity: 0.6;
+    --plasma-blur: 120px;
+    --glow-strength: 0.35;
+    --wave-opacity: 0.5;
+    
+    /* Typography */
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    
+    /* Sidebar */
+    --sidebar-background: 240 25% 4%;
+    --sidebar-foreground: 240 20% 98%;
+    --sidebar-primary: 263 70% 58%;
+    --sidebar-primary-foreground: 240 20% 98%;
+    --sidebar-accent: 240 15% 12%;
+    --sidebar-accent-foreground: 240 20% 98%;
+    --sidebar-border: 240 15% 15%;
+    --sidebar-ring: 263 70% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  /* Glass card */
+  .glass-card {
+    @apply relative overflow-hidden;
+    background: hsla(var(--card-glass));
+    border: 1px solid hsla(var(--card-glass-border));
+    backdrop-filter: blur(20px);
+    border-radius: 1.25rem;
+  }
+  
+  .glass-card-hover {
+    @apply glass-card transition-all duration-500;
+  }
+  
+  .glass-card-hover:hover {
+    background: hsla(0, 0%, 100%, 0.08);
+    border-color: hsla(var(--primary), 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -20px hsla(var(--primary), 0.25);
+  }
+  
+  /* Section number */
+  .section-number {
+    @apply text-sm font-medium tracking-[0.2em] uppercase;
+    color: hsla(var(--muted-foreground));
+  }
+  
+  .section-number span {
+    color: hsl(var(--primary));
+  }
+  
+  /* Editorial heading */
+  .heading-editorial {
+    @apply font-bold leading-[0.95] tracking-[-0.03em];
+    font-family: var(--font-heading);
+  }
+  
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: 0 0 30px -5px hsla(var(--primary), var(--glow-strength));
+  }
+  
+  .glow-primary-soft {
+    box-shadow: 0 0 60px -10px hsla(var(--primary), 0.2);
+  }
+  
+  /* Focus ring */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background;
+  }
+  
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsla(var(--primary), 0.3);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsla(var(--primary), 0.5);
+  }
+}
+
+/* Plasma animations */
+@keyframes plasma-drift {
+  0%, 100% {
+    transform: translate(0%, 0%) scale(1);
+  }
+  25% {
+    transform: translate(5%, 10%) scale(1.05);
+  }
+  50% {
+    transform: translate(-5%, 5%) scale(0.98);
+  }
+  75% {
+    transform: translate(3%, -5%) scale(1.02);
+  }
+}
+
+@keyframes plasma-drift-slow {
+  0%, 100% {
+    transform: translate(0%, 0%) rotate(0deg);
+  }
+  33% {
+    transform: translate(-8%, 5%) rotate(2deg);
+  }
+  66% {
+    transform: translate(5%, -3%) rotate(-1deg);
+  }
+}
+
+@keyframes wave-flow {
+  0% {
+    transform: translateX(0%) translateY(0px);
+  }
+  50% {
+    transform: translateX(-2%) translateY(10px);
+  }
+  100% {
+    transform: translateX(0%) translateY(0px);
+  }
+}
+
+@keyframes aurora-shift {
+  0%, 100% {
+    opacity: 0.3;
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: rotate(180deg) scale(1.1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes counter-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes rail-indicator {
+  0%, 100% {
+    height: 24px;
+    opacity: 1;
+  }
+  50% {
+    height: 28px;
+    opacity: 0.8;
+  }
+}
+
+/* Animation classes */
+.animate-plasma-drift {
+  animation: plasma-drift 35s ease-in-out infinite;
+}
+
+.animate-plasma-drift-slow {
+  animation: plasma-drift-slow 45s ease-in-out infinite;
+}
+
+.animate-wave-flow {
+  animation: wave-flow 20s ease-in-out infinite;
+}
+
+.animate-aurora-shift {
+  animation: aurora-shift 30s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out forwards;
+}
+
+/* Stagger delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-plasma-drift,
+  .animate-plasma-drift-slow,
+  .animate-wave-flow,
+  .animate-aurora-shift,
+  .animate-fade-up {
+    animation: none;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Noise overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
